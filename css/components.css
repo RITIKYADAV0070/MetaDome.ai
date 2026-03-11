@@ -1,0 +1,408 @@
+/* =======================================================
+   components.css — Reusable UI components
+   Furniture catalog, panels, sliders, wall controls
+   MetaDome AI Room Designer
+   ======================================================= */
+
+/* --- Search Box --- */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+.search-box svg {
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+.search-box input {
+  background: none;
+  border: none;
+  color: var(--text-1);
+  font-size: 13px;
+  width: 100%;
+}
+.search-box input::placeholder {
+  color: var(--text-3);
+}
+
+/* --- Category Chips --- */
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: var(--transition);
+}
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-3);
+}
+.chip.active {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: var(--accent);
+  color: var(--accent-3);
+}
+
+/* --- Furniture Grid --- */
+.furniture-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.furniture-grid::-webkit-scrollbar {
+  width: 3px;
+}
+
+.furniture-item {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: grab;
+  transition: var(--transition);
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.furniture-item:hover {
+  border-color: var(--accent);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.2);
+}
+.furniture-item:active {
+  cursor: grabbing;
+}
+
+.furniture-emoji {
+  font-size: 28px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+.furniture-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-2);
+  text-align: center;
+  line-height: 1.2;
+}
+.furniture-size {
+  font-size: 10px;
+  color: var(--text-3);
+}
+.furniture-price {
+  font-size: 11px;
+  color: var(--accent-3);
+  font-weight: 600;
+}
+
+/* --- Room Stats --- */
+.room-info {
+  background: var(--bg-2);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.room-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.stat-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+/* --- Sliders --- */
+.slider-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 6px;
+  margin-top: 8px;
+}
+
+.styled-slider {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--val, 50%), var(--bg-3) var(--val, 50%));
+  cursor: pointer;
+}
+.styled-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow), 0 0 0 3px rgba(99, 102, 241, 0.2);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.styled-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 14px var(--accent-glow), 0 0 0 4px rgba(99, 102, 241, 0.3);
+}
+
+/* --- Section Labels --- */
+.section-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+.section-sublabel {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* --- Wall Selector Tabs --- */
+.wall-selector {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  background: var(--bg-2);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+.wall-btn {
+  flex: 1;
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-2);
+  border-radius: 5px;
+  transition: var(--transition);
+  text-align: center;
+}
+.wall-btn.active {
+  background: var(--accent);
+  color: white;
+}
+.wall-btn:hover:not(.active) {
+  color: var(--text-1);
+  background: var(--bg-card-hover);
+}
+
+/* --- Color Swatches --- */
+.color-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 2px solid transparent;
+  position: relative;
+}
+.color-swatch:hover {
+  transform: scale(1.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.color-swatch.active {
+  border-color: white;
+  box-shadow: 0 0 0 3px var(--accent);
+  transform: scale(1.1);
+}
+.color-swatch .swatch-name {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  color: var(--text-3);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.color-swatch:hover .swatch-name {
+  opacity: 1;
+}
+
+.custom-color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+input[type='color'] {
+  -webkit-appearance: none;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+}
+input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input[type='color']::-webkit-color-swatch {
+  border: 2px solid var(--border);
+  border-radius: 50%;
+}
+
+/* --- Texture Grid --- */
+.texture-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.texture-btn {
+  padding: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.texture-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-1);
+  background: var(--bg-card-hover);
+}
+.texture-btn.active {
+  border-color: var(--accent);
+  background: rgba(99, 102, 241, 0.12);
+  color: var(--accent-3);
+}
+.texture-preview {
+  width: 100%;
+  height: 30px;
+  border-radius: 4px;
+  margin-bottom: 2px;
+}
+
+/* --- Inspector Panel --- */
+.inspector-item-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.inspector-emoji {
+  font-size: 40px;
+  text-align: center;
+  padding: 10px;
+}
+.inspector-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.inspector-prop {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.inspector-prop span:last-child {
+  color: var(--text-1);
+  font-weight: 500;
+}
+.inspector-rotate-row {
+  display: flex;
+  gap: 6px;
+}
+.rotate-btn {
+  flex: 1;
+  padding: 7px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  transition: var(--transition);
+  text-align: center;
+}
+.rotate-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-1);
+}
+.delete-item-btn {
+  width: 100%;
+  padding: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  text-align: center;
+}
+.delete-item-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--danger);
+}
+
+/* --- Mood Presets --- */
+.mood-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.mood-btn {
+  padding: 8px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  transition: var(--transition);
+  text-align: center;
+}
+.mood-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-1);
+  background: var(--bg-card-hover);
+}
+.mood-btn.active {
+  border-color: var(--accent);
+  background: rgba(99, 102, 241, 0.12);
+  color: var(--accent-3);
+}
